@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOUSE EVENT</title>
+</head>
+<body>
+    <div>
+        <button id="a1" ondblclick=onMouseDblClick() onmousedown=onMouseUp() oncontextmenu="">Click</button>
+    </div>
+    <script>
+        function onMouseDblClick(){
+            document.getElementById("a1").style.backgroundColor = "yellow";
+        }
+        function onMouseUp(){
+            document.getElementById("a1").style.backgroundColor = "red";
+        }
+        function onContectMenu(){
+            document.getElementById("a1").style.backgroundColor = "pink";
+        }
+    </script>
+</body>
+</html>

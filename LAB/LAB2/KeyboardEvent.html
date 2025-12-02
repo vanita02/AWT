@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEYBOARD EVENT</title>
+</head>
+<body>
+    <div>
+        <input type="text" onkeypress=changeColor() onkeyup=changeColor2() onkeydown=changeColor3()>
+    </div>
+    <script>
+        function changeColor(){
+            document.body.style.backgroundColor = "yellow";
+        }
+        function changeColor2(){
+            document.body.style.backgroundColor = "red";
+        }
+        function changeColor3(){
+            document.body.style.backgroundColor = "pink";
+        }
+    </script>
+</body>
+</html>

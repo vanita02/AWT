@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Snake Game</title>
+
+<style>
+    body {
+        background: #1e1e1e;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    #gameContainer {
+        text-align: center;
+    }
+
+    canvas {
+        background: #000;
+        border: 3px solid #00ff00;
+    }
+
+    #score {
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="gameContainer">
+    <canvas id="game" width="400" height="400"></canvas>
+    <div id="score">Score: 0</div>
+</div>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const scoreBox = document.getElementById("score");
+
+const box = 20; // each grid block is 20px
+let snake = [{ x: 9 * box, y: 10 * box }];
+let food = randomFood();
+let direction = "RIGHT";
+let score = 0;
+
+// Listen keyboard events
+document.addEventListener("keydown", keyDirection);
+
+function keyDirection(event) {
+    if (event.key === "ArrowUp" && direction !== "DOWN") direction = "UP";
+    else if (event.key === "ArrowDown" && direction !== "UP") direction = "DOWN";
+    else if (event.key === "ArrowLeft" && direction !== "RIGHT") direction = "LEFT";
+    else if (event.key === "ArrowRight" && direction !== "LEFT") direction = "RIGHT";
+}
+
+// Generate random food inside canvas grid
+function randomFood() {
+    return {
+        x: Math.floor(Math.random() * 20) * box,
+        y: Math.floor(Math.random() * 20) * box
+    };
+}
+
+// Detect body collision
+function collided(head, arr) {
+    for (let i = 1; i < arr.length; i++) {
+        if (head.x === arr[i].x && head.y === arr[i].y) return true;
+    }
+    return false;
+}
+
+function drawGame() {
+    // Background
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, 400, 400);
+
+    // Draw food
+    ctx.fillStyle = "red";
+    ctx.fillRect(food.x, food.y, box, box);
+
+    // Draw snake
+    ctx.fillStyle = "lime";
+    snake.forEach(part =>
+        ctx.fillRect(part.x, part.y, box, box)
+    );
+
+    // Snake head
+    let head = { x: snake[0].x, y: snake[0].y };
+
+    if (direction === "UP") head.y -= box;
+    if (direction === "DOWN") head.y += box;
+    if (direction === "LEFT") head.x -= box;
+    if (direction === "RIGHT") head.x += box;
+
+    // Game Over conditions
+    if (
+        head.x < 0 || head.x >= 400 ||
+        head.y < 0 || head.y >= 400 ||
+        collided(head, snake)
+    ) {
+        clearInterval(game);
+        alert("Game Over! Final Score: " + score);
+        location.reload();
+        return;
+    }
+
+    // If snake eats food
+    if (head.x === food.x && head.y === food.y) {
+        score++;
+        scoreBox.innerHTML = "Score: " + score;
+        food = randomFood();
+    } else {
+        snake.pop(); // remove tail
+    }
+
+    snake.unshift(head); // add new head
+}
+
+let game = setInterval(drawGame, 120); // game speed
+</script>
+
+</body>
+</html>

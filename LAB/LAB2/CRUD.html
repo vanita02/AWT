@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD</title>
+</head>
+<body>
+    <div>
+        <label>name : </label>
+        <input id="name" type="text" placeholder="enter your name">
+        <br><br>
+        <label>email : </label>
+        <input id="email" type="text" placeholder="enter your email">
+    </div>
+    <br>
+    <div>
+        <button onclick="Add()">ADD</button>
+    </div>
+
+    <table id="dataTable">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+            </tr>
+            <tbody></tbody>
+    </table>
+
+    <script>
+        let selectedRow = null; 
+
+        function Add(){
+             let name=document.getElementById("name").value;
+             let email=document.getElementById("email").value;
+
+             if(!name || !email){
+                alert("Please fill all fields");
+                return;
+             }
+
+             if (selectedRow == null) {
+                let table = document.getElementById("dataTable").getElementsByTagName("tbody")[0];
+                let newRow = table.insertRow();
+
+                newRow.insertCell(0).innerHTML = name;
+                newRow.insertCell(1).innerHTML = email;
+                newRow.insertCell(2).innerHTML = `
+                    <button onclick="editData(this)">Edit</button>
+                    <button onclick="deleteData(this)">Delete</button>
+                `;
+            } else {
+                selectedRow.cells[0].innerHTML = name;
+                selectedRow.cells[1].innerHTML = email;
+                selectedRow = null;
+            }
+
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+        }
+
+        function editData(button) {
+            selectedRow = button.parentElement.parentElement;
+
+            document.getElementById("name").value = selectedRow.cells[0].innerHTML;
+            document.getElementById("email").value = selectedRow.cells[1].innerHTML;
+        }
+
+        function deleteData(button) {
+            let row = button.parentElement.parentElement;
+            row.parentNode.removeChild(row);
+        }
+    </script>
+
+    
+</body>
+</html>

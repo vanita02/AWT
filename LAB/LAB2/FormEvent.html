@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORM EVENT</title>
+</head>
+<body>
+    <form>
+    <div>
+        <h1>FORM</h1>
+        <br>
+        <label>Name</label>
+        <input type="text" onfocus=FocusEventOnName() onblur=BlurEventOnName()>
+        <label>Email</label>
+        <input type="text" onfocus=FocusEventOnEmail() onblur=BlurEventOnEmail()>
+        <p id="msg"></p>
+    </div>
+    </form>
+    <script>
+        function FocusEventOnName(){
+            document.getElementById("msg").innerHTML = "focus on name field";
+        }
+        function FocusEventOnEmail(){
+            document.getElementById("msg").innerHTML = "focus on email field";
+        }
+        function BlurEventOnName(){
+            document.getElementById("msg").innerHTML = "Blur on name field";
+        }
+        function BlurEventOnEmail(){
+            document.getElementById("msg").innerHTML = "Blur on email field";
+        }
+    </script>
+</body>
+</html>

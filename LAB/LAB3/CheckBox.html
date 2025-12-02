@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkbox List Example</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #output { font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Select Roll Numbers</h2>
+
+    <label><input type="checkbox" value="101" class="roll"> 101</label><br>
+    <label><input type="checkbox" value="102" class="roll"> 102</label><br>
+    <label><input type="checkbox" value="103" class="roll"> 103</label><br>
+    <label><input type="checkbox" value="104" class="roll"> 104</label><br>
+    <label><input type="checkbox" value="105" class="roll"> 105</label><br>
+
+    <h3>Selected Roll Numbers:</h3>
+    <div id="output">None</div>
+
+    <script>
+        const checkboxes = document.querySelectorAll(".roll");
+        const output = document.getElementById("output");
+
+        checkboxes.forEach(box => {
+            box.addEventListener("change", () => {
+                let selected = [];
+
+                checkboxes.forEach(ch => {
+                    if (ch.checked) {
+                        selected.push(ch.value);
+                    }
+                });
+
+                output.innerText = selected.length > 0 ? selected.join(", ") : "None";
+            });
+        });
+    </script>
+
+</body>
+</html>
